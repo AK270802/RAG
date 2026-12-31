@@ -1,0 +1,1 @@
+A language model can state things its sources do not say. Common defences are requiring a citation for every claim, checking the claim against the cited passage, and refusing when retrieval finds no good evidence.

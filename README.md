@@ -1,28 +1,49 @@
-# RAG: ingestion and retrieval experiments
+# RAG: hybrid retrieval web app
 
-The retrieval half of a RAG system, built in notebooks. Answer generation and evaluation are not built yet.
+[![CI](https://github.com/AK270802/RAG/actions/workflows/ci.yml/badge.svg)](https://github.com/AK270802/RAG/actions/workflows/ci.yml)
+
+Upload PDF or text files and search them. The app returns the matching passages with their file and position. It does not generate answers yet.
 
 ```mermaid
 flowchart LR
-  PDF --> Chunk[Chunk 1000 / 200] --> Embed[all-MiniLM-L6-v2] --> Chroma[(Chroma)] --> Retrieve
+  Upload[PDF or text] --> Chunk[Chunk 1000 / 200] --> Index[(In-memory index)]
+  Q[Question] --> BM25 --> Fuse[Reciprocal rank fusion]
+  Q --> Dense[all-MiniLM-L6-v2] --> Fuse
+  Index --> BM25
+  Index --> Dense
+  Fuse --> Passages[Cited passages]
 ```
 
-See `notebook/pdf_loader.ipynb`.
+## Quick start
 
-## Current limits
+```bash
+pip install -r requirements-app.txt
+uvicorn app.main:build --factory
+# open http://localhost:8000
+```
 
-- Fixed-size chunks ignore headings and tables.
-- Dense retrieval only: no keyword search or re-ranking.
-- No labelled questions, so retrieval quality is unmeasured.
+Or with Docker: `docker build -t rag . && docker run -p 8000:8000 rag`
+
+## Evaluation
+
+`python -m eval.run` reports recall@1, recall@3 and mean reciprocal rank for BM25, dense and hybrid search. The set is small: 20 questions over 10 short passages written for this demo. It checks that changes do not make retrieval worse; it does not predict quality on real documents. CI prints the current numbers.
+
+## Tests
+
+```bash
+pip install -r requirements-test.txt
+python -m pytest
+```
+
+## Limits
+
+- The index is held in memory and is lost on restart.
+- No sign-in or per-user permissions, so do not expose it publicly or upload private files.
+- Chunking ignores headings and tables. Scanned PDFs are not read.
 
 ## Roadmap
 
-Next, I am rebuilding these notebooks into a web application, with a Dockerfile, tests and an evaluation.
+- Answer generation with citations, and refusal when evidence is weak.
+- A persistent vector store and a re-ranker.
 
-
-| Step | Measure |
-|---|---|
-| Labelled question set | Recall@k, mean reciprocal rank |
-| Hybrid search and re-ranking | Change in the same measures |
-| Generation with citations | Citation accuracy, unsupported-claim rate |
-| Refuse when evidence is weak | Correct refusals on unanswerable questions |
+The earlier experiments are in `notebook/`.

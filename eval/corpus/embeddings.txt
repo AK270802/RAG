@@ -1,0 +1,1 @@
+An embedding model turns a passage into a list of numbers. Passages with similar meaning end up close together, so a question can find text that uses different words. Cosine similarity is the usual way to compare two vectors.

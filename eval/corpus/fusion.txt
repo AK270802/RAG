@@ -1,0 +1,1 @@
+Reciprocal rank fusion merges two ranked lists by adding the inverse of each position. It ignores the raw scores, so keyword and vector results can be combined without calibrating them against each other.

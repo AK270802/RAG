@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Document search</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;background:#101114;color:#e8e8ea}
+input,button{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #444;background:#1b1d22;color:inherit}
+form{display:flex;gap:8px;margin:16px 0}input[type=text]{flex:1}
+article{border-left:3px solid #e50914;padding:4px 12px;margin:16px 0;background:#17181c}
+small{color:#9a9aa2}#status{min-height:1.5em;color:#9a9aa2}
+</style>
+<h1>Document search</h1>
+<form id="upload"><input type="file" name="file" accept=".pdf,.txt,.md" required><button>Upload</button></form>
+<form id="search"><input type="text" name="q" placeholder="Ask about your documents" required maxlength="500"><button>Search</button></form>
+<p id="status"></p><div id="results"></div>
+<script>
+const status = document.getElementById('status'), results = document.getElementById('results');
+document.getElementById('upload').onsubmit = async e => {
+  e.preventDefault(); status.textContent = 'Indexing...';
+  const r = await fetch('/documents', {method: 'POST', body: new FormData(e.target)}), body = await r.json();
+  status.textContent = r.ok ? `Indexed ${body.source} (${body.chunks} chunks)` : body.detail;
+};
+document.getElementById('search').onsubmit = async e => {
+  e.preventDefault(); results.replaceChildren();
+  const r = await fetch('/search?q=' + encodeURIComponent(e.target.q.value)), hits = await r.json();
+  if (!r.ok) { status.textContent = 'Search failed'; return; }
+  status.textContent = hits.length ? `${hits.length} passages` : 'No matching passages';
+  for (const h of hits) {
+    const card = document.createElement('article'), ref = document.createElement('small'), text = document.createElement('p');
+    ref.textContent = `${h.source}, chunk ${h.chunk + 1}`; text.textContent = h.text;
+    card.append(ref, text); results.append(card);
+  }
+};
+</script>
+</html>

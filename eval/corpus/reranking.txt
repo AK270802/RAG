@@ -1,0 +1,1 @@
+A cross-encoder reads the question and one passage together and scores their relevance. It is slower than vector search, so it is applied only to a short list of candidates.

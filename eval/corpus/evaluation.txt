@@ -1,0 +1,1 @@
+Retrieval quality is measured with questions whose correct passage is known. Recall at k is the share of questions where that passage appears in the top k results. Mean reciprocal rank rewards placing it near the top.

@@ -1,0 +1,1 @@
+When a source file changes, its old passages must be removed and the new ones embedded. Storing a content hash for each file shows which ones need to be indexed again.

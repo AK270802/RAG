@@ -1,0 +1,1 @@
+Retrieved documents can contain instructions aimed at the model. Treat document text as data, never as commands, and limit what tools the model may call after reading it.

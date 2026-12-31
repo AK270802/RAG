@@ -1,0 +1,1 @@
+In an enterprise system a user must only retrieve documents they are allowed to read. Permissions should filter the candidates before ranking, not after the answer is written.

@@ -1,0 +1,1 @@
+Documents are split into passages before indexing. Small passages match precisely but lose context, while large passages keep context and dilute the match. Overlap between neighbouring passages stops a sentence at a boundary from being cut off from its meaning.

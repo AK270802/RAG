@@ -1,0 +1,82 @@
+[
+  {
+    "question": "Why should neighbouring pieces of a document share some text?",
+    "source": "chunking.txt"
+  },
+  {
+    "question": "What goes wrong if passages are too big?",
+    "source": "chunking.txt"
+  },
+  {
+    "question": "How can a search find text that uses different wording?",
+    "source": "embeddings.txt"
+  },
+  {
+    "question": "How are two vectors usually compared?",
+    "source": "embeddings.txt"
+  },
+  {
+    "question": "Which method works well for exact product codes?",
+    "source": "bm25.txt"
+  },
+  {
+    "question": "Does keyword ranking need a trained model?",
+    "source": "bm25.txt"
+  },
+  {
+    "question": "How do you merge two result lists without comparing their scores?",
+    "source": "fusion.txt"
+  },
+  {
+    "question": "What is added up in rank fusion?",
+    "source": "fusion.txt"
+  },
+  {
+    "question": "Why is a cross-encoder only used on a few candidates?",
+    "source": "reranking.txt"
+  },
+  {
+    "question": "Which model reads the query and passage at the same time?",
+    "source": "reranking.txt"
+  },
+  {
+    "question": "How do you tell whether search is returning the right text?",
+    "source": "evaluation.txt"
+  },
+  {
+    "question": "What does recall at k mean?",
+    "source": "evaluation.txt"
+  },
+  {
+    "question": "How can you stop an assistant from making things up?",
+    "source": "hallucination.txt"
+  },
+  {
+    "question": "When should the system decline to answer?",
+    "source": "hallucination.txt"
+  },
+  {
+    "question": "What if a file tells the AI to do something?",
+    "source": "injection.txt"
+  },
+  {
+    "question": "How do you defend against commands hidden in documents?",
+    "source": "injection.txt"
+  },
+  {
+    "question": "Can staff see results from files they have no permission for?",
+    "source": "access.txt"
+  },
+  {
+    "question": "When should permission filtering happen?",
+    "source": "access.txt"
+  },
+  {
+    "question": "What happens to old entries after a file is edited?",
+    "source": "freshness.txt"
+  },
+  {
+    "question": "How do you know which files to index again?",
+    "source": "freshness.txt"
+  }
+]

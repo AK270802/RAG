@@ -1,0 +1,1 @@
+BM25 ranks passages by the words they share with the question. Rare words count for more than common ones, and long passages are penalised. It needs no trained model and is strong on exact names, codes and identifiers.
