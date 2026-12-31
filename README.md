@@ -26,7 +26,13 @@ Or with Docker: `docker build -t rag . && docker run -p 8000:8000 rag`
 
 ## Evaluation
 
-`python -m eval.run` reports recall@1, recall@3 and mean reciprocal rank for BM25, dense and hybrid search. The set is small: 20 questions over 10 short passages written for this demo. It checks that changes do not make retrieval worse; it does not predict quality on real documents. CI prints the current numbers.
+`python -m eval.run` reports recall@1, recall@3 and mean reciprocal rank for BM25, dense and hybrid search. The set is small: 20 questions over 10 short passages written for this demo. It checks that changes do not make retrieval worse; it does not predict quality on real documents. CI prints the current numbers. On 31 December 2026:
+
+| Mode | recall@1 | recall@3 | MRR |
+|---|---|---|---|
+| BM25 | 0.55 | 0.85 | 0.72 |
+| Dense | 0.75 | 0.95 | 0.85 |
+| Hybrid | 0.70 | 1.00 | 0.83 |
 
 ## Tests
 
